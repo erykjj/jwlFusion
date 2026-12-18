@@ -11,6 +11,18 @@
 ### Removed
 
 ____
+## [v2.12.0] - 2026-12-18
+### Changed
+
+- Updated jwlCore libs to v1.2.1
+  - Replace overlapped highlights
+  - Insert every incoming BlockRange
+  - Merge tagged empty notes
+  - Check for missing media
+  - Fix schema downgrade
+  - Improve media merging
+  - Fix trim
+
 ## [v2.11.0] - 2026-11-23
 ### Changed
 
@@ -331,6 +343,7 @@ ____
 - Initial release (beta)
 
 ____
+[v2.12.0]:https://github.com/erykjj/jwlFusion/releases/tag/v2.12.0
 [v2.11.0]:https://github.com/erykjj/jwlFusion/releases/tag/v2.11.0
 [v2.10.0]:https://github.com/erykjj/jwlFusion/releases/tag/v2.10.0
 [v2.8.0]:https://github.com/erykjj/jwlFusion/releases/tag/v2.8.0
