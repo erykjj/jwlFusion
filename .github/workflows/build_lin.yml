@@ -1,4 +1,4 @@
-name: 'Linux and Windows v1.3.0'
+name: 'Linux and Windows v1.4.0'
 
 on:
   workflow_call:
@@ -42,7 +42,7 @@ jobs:
 
       - name: Compile and package
         run: |
-          nim c -d:linux -d:strip -d:release --out:dist/jwlFusion src/jwlFusion.nim
+          nim c -d:linux -d:strip -d:release --passL:"-Wl,-z,relro,-z,now" --out:dist/jwlFusion src/jwlFusion.nim
           cp lib/libjwlCore-x86_64.so dist/libjwlCore.so
           tar -czvf dist/jwlFusion_linux_x86_64.tgz -C dist jwlFusion libjwlCore.so
 
@@ -60,7 +60,7 @@ jobs:
 
       - name: Compile and package
         run: |
-          nim c --cc:clang --clang.exe="zigcc" --clang.linkerexe="zigcc" --passc:"-target aarch64-linux-gnu" --passl:"-target aarch64-linux-gnu" --forceBuild:on --os:linux --cpu:arm64 -d:linux -d:strip -d:release --out:dist/jwlFusion src/jwlFusion.nim
+          nim c --cc:clang --clang.exe="zigcc" --clang.linkerexe="zigcc" --passc:"-target aarch64-linux-gnu" --passl:"-target aarch64-linux-gnu" --passL:"-Wl,-z,relro,-z,now" --forceBuild:on --os:linux --cpu:arm64 -d:linux -d:strip -d:release --out:dist/jwlFusion src/jwlFusion.nim
           cp lib/libjwlCore-arm64.so dist/libjwlCore.so
           tar -czvf dist/jwlFusion_linux_arm64.tgz -C dist jwlFusion libjwlCore.so
 
